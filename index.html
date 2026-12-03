@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080a" />
+    <meta
+      name="description"
+      content="一座只属于你的生日宇宙，藏着地图、来信和愿望。"
+    />
+    <title>属于你的生日宇宙</title>
+    <link rel="stylesheet" href="styles.css?v=20261204-22" />
+    <script src="data.js?v=20261204-20" defer></script>
+    <script src="script.js?v=20261204-4" defer></script>
+  </head>
+  <body class="at-clock" data-theme="cream">
+    <section class="clock-screen" id="clock-screen" aria-labelledby="clock-heading">
+      <div class="clock-noise" aria-hidden="true"></div>
+      <div class="clock-glow" aria-hidden="true"></div>
+      <div class="clock-grid" aria-hidden="true"></div>
+
+      <header class="clock-header">
+        <span>THE NIGHT OF 12 · 16</span>
+        <span class="clock-header__signal"><i></i> SIGNAL ONLINE</span>
+      </header>
+
+      <button class="clock-trigger" id="clock-trigger" type="button" aria-label="打开生日密码门">
+        <span class="clock-trigger__eyebrow">HER PRIVATE UNIVERSE</span>
+        <time class="clock-time" id="clock-time" datetime="">00:00:00</time>
+        <span class="clock-date" id="clock-date">正在读取此刻</span>
+        <span class="clock-trigger__hint">
+          <span>轻触进入</span>
+          <i aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <footer class="clock-footer">
+        <span>CLOCKED AT LOVE</span>
+        <span>等待一个只属于你的暗号</span>
+      </footer>
+    </section>
+
+    <div class="password-gate" id="password-gate" aria-hidden="true">
+      <div class="password-gate__backdrop" data-close-password></div>
+      <form class="password-card" id="password-form" novalidate>
+        <button class="password-card__close" type="button" aria-label="关闭密码框" data-close-password>
+          ×
+        </button>
+        <div class="password-card__orbit" aria-hidden="true">
+          <span>✦</span>
+        </div>
+        <p class="tiny-label">SECRET DOOR · 01</p>
+        <h2 id="password-title">输入我们的暗号</h2>
+        <p class="password-card__copy">你来到这个世界的日子。</p>
+        <label class="password-input-wrap" for="password-input">
+          <span>8 位生日数字</span>
+          <input
+            id="password-input"
+            name="password"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="8"
+            autocomplete="off"
+            aria-describedby="password-error"
+            placeholder="••••••••"
+          />
+        </label>
+        <p class="password-error" id="password-error" aria-live="polite"></p>
+        <button class="glow-button" type="submit">
+          <span>进入 <b data-friend-name>Doris</b> 的宇宙</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p class="password-card__note">这不是考试，是她生日。</p>
+      </form>
+    </div>
+
+    <div class="site-shell" id="site-shell" aria-hidden="true">
+      <div class="dreamscape" aria-hidden="true">
+        <div class="dreams-cloud dreams-cloud--one"></div>
+        <div class="dreams-cloud dreams-cloud--two"></div>
+        <div class="dreams-cloud dreams-cloud--three"></div>
+        <div class="dreams-orb dreams-orb--one"></div>
+        <div class="dreams-orb dreams-orb--two"></div>
+        <canvas id="pixel-stars"></canvas>
+      </div>
+
+      <header class="site-nav">
+        <button class="site-brand" id="back-home" type="button" aria-label="回到 Doris 的宇宙首页">
+          <span class="site-brand__planet" aria-hidden="true">✦</span>
+          <span>
+            <strong><span data-friend-name>Doris</span> 的宇宙</strong>
+            <small>ONLY FOR YOU</small>
+          </span>
+        </button>
+        <div class="site-nav__center">
+          <span>MADE OF STARDUST</span>
+          <i aria-hidden="true"></i>
+          <span>2006.12.16</span>
+        </div>
+        <button class="music-pill" id="music-toggle" type="button" aria-pressed="false" aria-label="播放天外来物">
+          <span class="music-pill__equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-pill__copy">
+            <strong id="music-label">天外来物</strong>
+            <small id="music-status">薛之谦 · 轻触播放</small>
+          </span>
+          <span class="music-pill__play" aria-hidden="true">▶</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="home-view view is-active" id="home-view" aria-labelledby="home-title">
+          <div class="home-hero">
+            <div class="home-copy">
+              <p class="tiny-label reveal-item">A LITTLE UNIVERSE, EXACTLY FOR YOU</p>
+              <div class="alien-chip reveal-item">
+                <span>☄</span>
+                <p><strong>天外来物</strong> 正在降落</p>
+              </div>
+              <h1 id="home-title" class="reveal-item">
+                今晚，<br />
+                整片宇宙<br />
+                <em>为你闪烁。</em>
+              </h1>
+              <p class="home-copy__text reveal-item">
+                亲爱的 <span data-friend-name>Doris</span>，欢迎登陆你的私人星球。<br />
+                地图、旧信和一个小愿望，都在等你亲手打开。
+              </p>
+              <button class="primary-button reveal-item" id="begin-journey" type="button">
+                开始今晚的漫游
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+
+            <div class="fox-world reveal-item">
+              <div class="fox-world__halo" aria-hidden="true"></div>
+              <span class="orbit-word orbit-word--one" aria-hidden="true">FALLING</span>
+              <span class="orbit-word orbit-word--two" aria-hidden="true">FOR YOU</span>
+              <span class="spark spark--one" aria-hidden="true">✦</span>
+              <span class="spark spark--two" aria-hidden="true">✧</span>
+              <span class="spark spark--three" aria-hidden="true">✦</span>
+
+              <div class="ip-collection" aria-label="她最喜欢的周边形象">
+                <figure class="ip-card ip-card--main" tabindex="0" aria-describedby="speech-center">
+                  <img src="ip-main.png" alt="她最喜欢的周边形象" />
+                  <figcaption>
+                    <span>THE FAVORITE</span>
+                    <strong>01 / FOREVER</strong>
+                  </figcaption>
+                  <span class="ip-speech ip-speech--center" id="speech-center" role="tooltip">狐小d祝lyc生日快乐～</span>
+                </figure>
+                <figure class="ip-card ip-card--detail-one" tabindex="0" aria-describedby="speech-left">
+                  <img src="ip-detail-1.png" alt="周边形象细节一" />
+                  <span class="ip-speech ip-speech--left" id="speech-left" role="tooltip">20岁要天天开心哦！</span>
+                </figure>
+                <figure class="ip-card ip-card--detail-two" tabindex="0" aria-describedby="speech-right">
+                  <img src="ip-detail-2.png" alt="周边形象细节二" />
+                  <span class="ip-speech ip-speech--right" id="speech-right" role="tooltip">多多见面^_^</span>
+                </figure>
+                <span class="ip-collection__stamp" aria-hidden="true">LOVED<br />BY HER</span>
+              </div>
+
+              <div class="fox-planet" aria-hidden="true">
+                <span>FAVORITE</span>
+                <strong>STAR</strong>
+              </div>
+            </div>
+          </div>
+
+          <section class="modules-section" id="modules" aria-labelledby="modules-title">
+            <header class="section-heading">
+              <div>
+                <p class="tiny-label">THREE LITTLE CHAPTERS</p>
+                <h2 id="modules-title">今晚要打开的三个世界</h2>
+              </div>
+              <p>每一个都藏了一点关于“我们”的线索。</p>
+            </header>
+
+            <div class="module-grid">
+              <button class="module-card module-card--map" type="button" data-open-module="map-view">
+                <span class="module-card__index">01</span>
+                <span class="module-card__art" aria-hidden="true">
+                  <svg viewBox="0 0 320 220">
+                    <path d="M42 154c34-51 67-31 94-69 29-40 68-27 92 5 21 28 55 29 64 59-26 28-63 30-101 24-45-8-82 17-124 0-15-7-23-11-25-19Z" fill="#fff3f8" opacity=".75" />
+                    <path d="M45 142c35-48 63-29 92-71 18-26 45-27 66 4 18 27 52 28 72 51" fill="none" stroke="#a889cb" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round" />
+                    <path d="m88 92 18-38 17 38m48 49 18-36 18 36m47 32 14-29 15 29" fill="none" stroke="#e5a9c1" stroke-width="5" stroke-linejoin="round" />
+                    <circle cx="138" cy="67" r="10" fill="#f8c9dc" />
+                    <path d="m138 49 4 13 14 5-14 5-4 13-4-13-14-5 14-5Z" fill="#cf6f96" />
+                  </svg>
+                </span>
+                <span class="module-card__copy">
+                  <small>OUR LITTLE FOOTPRINTS</small>
+                  <strong>星光地球仪</strong>
+                  <span>拖动旋转，点开我们的坐标</span>
+                </span>
+                <span class="module-card__arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <button class="module-card module-card--letter" type="button" data-open-module="letter-view">
+                <span class="module-card__index">02</span>
+                <span class="module-card__art module-card__art--letter" aria-hidden="true">
+                  <span class="mini-scroll">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="mini-seal">16</span>
+                </span>
+                <span class="module-card__copy">
+                  <small>A LETTER SEALED IN TIME</small>
+                  <strong>生日来信</strong>
+                  <span>展开一张写了很久的羊皮纸</span>
+                </span>
+                <span class="module-card__arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <button class="module-card module-card--wish" type="button" data-open-module="wish-view">
+                <span class="module-card__index">03</span>
+                <span class="module-card__art module-card__art--wish" aria-hidden="true">
+                  <span class="pixel-portrait">
+                    <i class="pixel-portrait__hair"></i>
+                    <i class="pixel-portrait__eye pixel-portrait__eye--left"></i>
+                    <i class="pixel-portrait__eye pixel-portrait__eye--right"></i>
+                    <i class="pixel-portrait__mouth"></i>
+                  </span>
+                  <span class="mini-hat">▲</span>
+                  <span class="mini-glasses">▰▰</span>
+                  <span class="mini-cake">♨</span>
+                </span>
+                <span class="module-card__copy">
+                  <small>MAKEOVER & MAKE A WISH</small>
+                  <strong>许愿时刻</strong>
+                  <span>给她换装，再一起吹蜡烛</span>
+                </span>
+                <span class="module-card__arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="birthday-card-section" aria-labelledby="greeting-card-title">
+            <div class="birthday-card-section__backdrop" aria-hidden="true">
+              <span>20</span>
+              <i>✦</i>
+            </div>
+            <article class="birthday-greeting-card">
+              <span class="birthday-greeting-card__fold" aria-hidden="true"></span>
+              <span class="birthday-greeting-card__flourish birthday-greeting-card__flourish--top" aria-hidden="true">✦</span>
+              <span class="birthday-greeting-card__flourish birthday-greeting-card__flourish--bottom" aria-hidden="true">✧</span>
+
+              <figure class="greeting-card-ip" aria-label="周边形象也为 Doris 送来生日祝福">
+                <img src="ip-detail-2.png" alt="她最喜欢的周边形象" />
+                <figcaption>BIRTHDAY GUEST</figcaption>
+              </figure>
+
+              <p class="tiny-label">A CARD FOR YOUR TWENTIETH</p>
+              <h3 id="greeting-card-title">
+                Happy 20th Birthday <em>Doris</em>
+              </h3>
+              <p class="birthday-greeting-card__from">From <strong>Jessie</strong></p>
+              <p class="birthday-greeting-card__script">Best Friend Forever</p>
+              <span class="birthday-greeting-card__seal" aria-hidden="true">20</span>
+            </article>
+          </section>
+
+          <footer class="home-footer">
+            <span>FOR <strong data-friend-name>Doris</strong> · HAPPY BIRTHDAY</span>
+            <span>WITH LOVE, <strong data-sender-name>你的朋友</strong></span>
+          </footer>
+        </section>
+
+        <section class="module-view view" id="map-view" aria-hidden="true" aria-labelledby="map-title">
+          <header class="module-header">
+            <button class="back-button" type="button" data-close-module>
+              <span aria-hidden="true">←</span> 返回星球
+            </button>
+            <span class="module-header__number">CHAPTER 01</span>
+          </header>
+          <div class="module-title-row">
+            <div>
+              <p class="tiny-label">OUR LITTLE FOOTPRINTS</p>
+              <h2 id="map-title">把走过的路，旋转成一颗星球。</h2>
+            </div>
+            <p>拖动地球仪寻找坐标。<br />点击名字旁的标记，拆开那天的记忆。</p>
+          </div>
+
+          <div class="map-layout">
+            <div class="anime-map globe-map" id="globe-shell">
+              <div class="globe-map__atmosphere" aria-hidden="true"></div>
+              <canvas
+                id="globe-canvas"
+                role="img"
+                tabindex="0"
+                aria-label="可拖拽旋转的生日纪念地球仪"
+              ></canvas>
+              <div class="globe-markers" id="map-pins"></div>
+
+              <figure class="ip-page-charm ip-page-charm--map" aria-label="周边形象陪你一起看地球仪">
+                <img src="ip-detail-1.png" alt="她最喜欢的周边形象" />
+                <figcaption>
+                  <strong>一起去远方</strong>
+                  <span>AROUND THE WORLD</span>
+                </figcaption>
+              </figure>
+
+              <div class="globe-readout">
+                <span>VIEW COORDINATE</span>
+                <strong id="globe-coordinate">31.2° N · 121.5° E</strong>
+                <small id="globe-zoom">100%</small>
+              </div>
+
+              <div class="globe-controls" aria-label="旋转和缩放地球仪">
+                <button id="globe-left" type="button" aria-label="向西旋转地球仪">←</button>
+                <button id="globe-zoom-out" type="button" aria-label="缩小地球仪">−</button>
+                <button id="globe-reset" type="button" aria-label="回到初始视角">⌖</button>
+                <button id="globe-zoom-in" type="button" aria-label="放大地球仪">＋</button>
+                <button id="globe-right" type="button" aria-label="向东旋转地球仪">→</button>
+              </div>
+
+              <div class="map-tip">
+                <span aria-hidden="true">✦</span>
+                拖动旋转 · 双指或滚轮缩放
+              </div>
+            </div>
+
+            <aside class="map-detail" id="map-detail" aria-live="polite">
+              <div class="map-detail__empty" id="map-detail-empty">
+                <span class="map-detail__pin" aria-hidden="true">♡</span>
+                <p class="tiny-label">PICK A MEMORY</p>
+                <h3>转动地球仪<br />选一枚坐标。</h3>
+                <p>地点转到正面后会出现名称和经纬度；放大后可以更方便地查看密集地点。</p>
+              </div>
+              <div class="map-detail__content" id="map-detail-content" hidden>
+                <div class="memory-photo">
+                  <img id="memory-photo" alt="" hidden />
+                  <div class="memory-photo__placeholder" id="memory-photo-placeholder">
+                    <span>✦</span>
+                    <strong>照片稍后抵达</strong>
+                    <small>这里会放上我们那天的合照</small>
+                  </div>
+                  <div class="memory-photo__tape" aria-hidden="true"></div>
+                  <div class="photo-controls" id="photo-controls" hidden>
+                    <button id="photo-prev" type="button" aria-label="上一张照片">←</button>
+                    <span id="photo-count">1 / 1</span>
+                    <button id="photo-next" type="button" aria-label="下一张照片">→</button>
+                  </div>
+                </div>
+                <p class="tiny-label" id="memory-date">A DAY TO REMEMBER</p>
+                <p class="memory-coordinate" id="memory-coordinate"></p>
+                <h3 id="memory-title">第一站</h3>
+                <p class="memory-copy" id="memory-copy"></p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="location-directory" aria-labelledby="location-directory-title">
+            <header class="location-directory__header">
+              <div>
+                <p class="tiny-label">OUR COORDINATE INDEX</p>
+                <h3 id="location-directory-title">我们的坐标索引</h3>
+              </div>
+              <p><span id="location-total">17</span> 个地点<br />点击任意坐标打开回忆</p>
+            </header>
+            <div class="location-list" id="location-list"></div>
+          </section>
+        </section>
+
+        <section class="module-view view letter-view" id="letter-view" aria-hidden="true" aria-labelledby="letter-title">
+          <header class="module-header">
+            <button class="back-button" type="button" data-close-module>
+              <span aria-hidden="true">←</span> 返回星球
+            </button>
+            <span class="module-header__number">CHAPTER 02</span>
+          </header>
+          <div class="letter-heading">
+            <p class="tiny-label">A LETTER SEALED IN TIME</p>
+            <h2 id="letter-title">有些话，写在光里。</h2>
+            <p>轻轻拉开卷轴，听纸张慢慢展开的声音。</p>
+          </div>
+
+          <div class="letter-stage" id="letter-stage">
+            <div class="parchment-halo" aria-hidden="true"></div>
+            <figure class="ip-page-charm ip-page-charm--letter" aria-label="周边形象陪你读信">
+              <span class="ip-page-charm__clip" aria-hidden="true"></span>
+              <img src="ip-main.png" alt="她最喜欢的周边形象" />
+              <figcaption>
+                <strong>悄悄读你的信</strong>
+                <span>READ WITH LOVE</span>
+              </figcaption>
+            </figure>
+            <div class="parchment-wrap">
+              <div class="scroll-rod scroll-rod--top" aria-hidden="true"><span></span></div>
+              <article class="parchment" id="parchment" aria-hidden="true">
+                <div class="parchment__grain" aria-hidden="true"></div>
+                <div class="parchment__content">
+                  <p class="parchment__ornament" aria-hidden="true">✦ ───── 致 你 ───── ✦</p>
+                  <p class="parchment__date" id="letter-date"></p>
+                  <h3 id="letter-salutation"></h3>
+                  <div class="parchment__body" id="letter-body"></div>
+                  <p class="parchment__closing" id="letter-closing"></p>
+                  <div class="parchment__signature">
+                    <span id="letter-signature"></span>
+                    <i aria-hidden="true">✦</i>
+                  </div>
+                </div>
+              </article>
+              <div class="scroll-rod scroll-rod--bottom" aria-hidden="true"><span></span></div>
+              <div class="wax-seal" id="wax-seal" aria-hidden="true">16</div>
+            </div>
+          </div>
+
+          <button class="unroll-button" id="unroll-letter" type="button" aria-expanded="false">
+            <span class="unroll-button__icon" aria-hidden="true">⌄</span>
+            <span id="unroll-label">展开这封旧时光</span>
+          </button>
+        </section>
+
+        <section class="module-view view wish-view" id="wish-view" aria-hidden="true" aria-labelledby="wish-title">
+          <header class="module-header module-header--wish">
+            <button class="back-button" type="button" data-close-module>
+              <span aria-hidden="true">←</span> 返回星球
+            </button>
+            <span class="module-header__number">CHAPTER 03</span>
+          </header>
+          <div class="wish-heading">
+            <figure class="ip-page-charm ip-page-charm--wish" aria-label="周边形象陪你一起许愿">
+              <img src="ip-detail-2.png" alt="她最喜欢的周边形象" />
+              <figcaption>
+                <strong>今天也要开心</strong>
+                <span>WISH TOGETHER</span>
+              </figcaption>
+            </figure>
+            <p class="tiny-label">MAKEOVER & MAKE A WISH</p>
+            <h2 id="wish-title">今天的小主角，请尽情可爱。</h2>
+            <p>先帮她把生日帽和像素墨镜戴好，再一起点亮蛋糕。</p>
+          </div>
+
+          <div class="makeover-layout">
+            <div class="portrait-studio" id="portrait-studio">
+              <div class="portrait-stage" id="portrait-stage">
+                <div class="portrait-glow" aria-hidden="true"></div>
+                <div class="portrait-frame">
+                  <img id="portrait-photo" alt="她的生日头像" hidden />
+                  <div class="portrait-placeholder" id="portrait-placeholder">
+                    <span class="portrait-placeholder__hair" aria-hidden="true"></span>
+                    <span class="portrait-placeholder__face" aria-hidden="true"></span>
+                    <span class="portrait-placeholder__eye portrait-placeholder__eye--left" aria-hidden="true"></span>
+                    <span class="portrait-placeholder__eye portrait-placeholder__eye--right" aria-hidden="true"></span>
+                    <span class="portrait-placeholder__blush portrait-placeholder__blush--left" aria-hidden="true"></span>
+                    <span class="portrait-placeholder__blush portrait-placeholder__blush--right" aria-hidden="true"></span>
+                    <p>等她的大头照抵达</p>
+                  </div>
+                  <div class="face-target" id="face-target" aria-hidden="true">
+                    <span>放到照片上的任意位置</span>
+                  </div>
+                  <div class="worn-accessories" id="worn-accessories"></div>
+                  <span class="portrait-spark portrait-spark--one" aria-hidden="true">✦</span>
+                  <span class="portrait-spark portrait-spark--two" aria-hidden="true">✧</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="accessory-panel">
+              <div class="accessory-panel__step">
+                <span>STEP 01</span>
+                <p>给她戴上吧～</p>
+              </div>
+
+              <div class="sticker-tray">
+                <button class="sticker-card" id="hat-sticker" type="button" data-accessory="hat" aria-label="拖拽生日帽">
+                  <span class="hat-art" aria-hidden="true">
+                    <img src="birthday-hat.png" alt="" />
+                  </span>
+                  <span>梦幻生日帽</span>
+                  <small>拖我</small>
+                </button>
+                <button class="sticker-card" id="glasses-sticker" type="button" data-accessory="glasses" aria-label="拖拽像素墨镜">
+                  <span class="glasses-art" aria-hidden="true">
+                    <img src="pixel-sunglasses.png" alt="" />
+                  </span>
+                  <span>像素墨镜</span>
+                  <small>拖我</small>
+                </button>
+              </div>
+
+              <div class="makeover-progress">
+                <div>
+                  <span id="makeover-status">0 / 2 已穿戴</span>
+                  <small>两只手一起也没关系</small>
+                </div>
+                <button id="reset-makeover" type="button">重新装扮</button>
+              </div>
+
+              <div class="step-complete" id="step-complete">
+                <span aria-hidden="true">✦</span>
+                换装完成，电子蛋糕正在发光
+              </div>
+            </aside>
+          </div>
+
+          <section class="cake-section" id="cake-section" aria-hidden="true" aria-labelledby="cake-title">
+            <div class="cake-section__copy">
+              <p class="tiny-label">STEP 02 · LIGHT THE CANDLES</p>
+              <h3 id="cake-title">三束光，许一个很长的愿。</h3>
+              <p>依次点亮三根蜡烛。最后一束光亮起时，彩带和生日歌都会属于你。</p>
+              <p class="cake-status" id="cake-status">已点亮 0 / 3</p>
+            </div>
+
+            <div class="electric-cake" id="electric-cake">
+              <div class="electric-cake__glow" aria-hidden="true"></div>
+              <div class="electric-candles">
+                <button class="electric-candle" type="button" aria-label="点亮电子蛋糕第一支蜡烛">
+                  <span class="electric-candle__flame"></span><span class="electric-candle__stick"></span>
+                </button>
+                <button class="electric-candle electric-candle--tall" type="button" aria-label="点亮电子蛋糕第二支蜡烛">
+                  <span class="electric-candle__flame"></span><span class="electric-candle__stick"></span>
+                </button>
+                <button class="electric-candle" type="button" aria-label="点亮电子蛋糕第三支蜡烛">
+                  <span class="electric-candle__flame"></span><span class="electric-candle__stick"></span>
+                </button>
+              </div>
+              <div class="electric-cake__top">
+                <span class="cake-star">✦</span><span class="cake-heart">♡</span><span class="cake-star">✦</span>
+              </div>
+              <div class="electric-cake__drip"></div>
+              <div class="electric-cake__body">
+                <span class="cake-code">BIRTHDAY.EXE</span>
+                <strong>LOVE<br />OVERFLOW</strong>
+                <i>♥</i><i>♥</i><i>♥</i>
+              </div>
+              <div class="electric-cake__base"></div>
+              <div class="electric-cake__plate"></div>
+            </div>
+
+            <div class="birthday-message" id="birthday-message" aria-live="polite">
+              <span aria-hidden="true">☄</span>
+              <p>愿望已经穿越星际，正在向你靠近。</p>
+              <button id="replay-birthday-song" type="button">再听一遍生日快乐歌</button>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <audio id="background-music" loop preload="none"></audio>
+      <audio id="letter-rustle" src="paper-rustle.wav" preload="auto"></audio>
+      <audio id="birthday-song" src="happy-birthday.wav" preload="auto"></audio>
+      <div class="drag-ghost" id="drag-ghost" aria-hidden="true"></div>
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">这个生日宇宙需要 JavaScript 才能打开。</div>
+    </noscript>
+  </body>
+</html>
