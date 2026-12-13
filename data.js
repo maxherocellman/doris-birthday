@@ -105,12 +105,7 @@ window.birthdayData = {
       lat: 26.8596,
       lng: 100.2250,
       memory: "旅拍好像是在这里拍的🤔\n下好大的雨🌧️",
-      photos: [
-        "lijiang-01.jpg",
-        "lijiang-02.jpg",
-        "lijiang-03.jpg",
-        "lijiang-04.jpg",
-      ],
+      photos: [],
     },
     {
       id: "hong-kong",
