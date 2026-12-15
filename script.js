@@ -30,6 +30,8 @@ const locationTotal = document.querySelector("#location-total");
 const mapDetailEmpty = document.querySelector("#map-detail-empty");
 const mapDetailContent = document.querySelector("#map-detail-content");
 const memoryPhoto = document.querySelector("#memory-photo");
+const photoStack = document.querySelector("#photo-stack");
+const photoStackInner = document.querySelector("#photo-stack-inner");
 const memoryPhotoPlaceholder = document.querySelector("#memory-photo-placeholder");
 const memoryTitle = document.querySelector("#memory-title");
 const memoryDate = document.querySelector("#memory-date");
@@ -105,7 +107,7 @@ function applyPersonalization() {
     .map((paragraph) => `<p>${escapeHtml(personalize(paragraph))}</p>`)
     .join("");
   document.querySelector("#letter-closing").textContent = personalize(letter.closing);
-  document.querySelector("#letter-signature").textContent = `—— ${data.senderName}`;
+  document.querySelector("#letter-signature").textContent = `—— ${letter.signature || data.senderName}`;
 
   musicLabel.textContent = data.music.title;
   musicToggle.setAttribute("aria-label", `播放${data.music.title}`);
@@ -893,18 +895,54 @@ function updateMemoryPhoto() {
   const photos = activeLocation?.photos ?? [];
   if (!photos.length) {
     memoryPhoto.hidden = true;
+    photoStack.hidden = true;
+    photoStackInner.innerHTML = "";
     memoryPhoto.removeAttribute("src");
     memoryPhotoPlaceholder.hidden = false;
     photoControls.hidden = true;
+    document.querySelector(".memory-photo").classList.remove("has-stack");
     return;
   }
 
   memoryPhotoPlaceholder.hidden = true;
-  memoryPhoto.hidden = false;
-  memoryPhoto.src = photos[activePhotoIndex];
-  memoryPhoto.alt = `${activeLocation.name}的照片 ${activePhotoIndex + 1}`;
+  const hasStack = photos.length > 1;
+  document.querySelector(".memory-photo").classList.toggle("has-stack", hasStack);
+  photoStack.hidden = !hasStack;
+  memoryPhoto.hidden = hasStack;
+  if (hasStack) {
+    renderPhotoStack(photos);
+  } else {
+    photoStackInner.innerHTML = "";
+    memoryPhoto.src = photos[0];
+    memoryPhoto.alt = `${activeLocation.name}的照片`;
+  }
   photoCount.textContent = `${activePhotoIndex + 1} / ${photos.length}`;
   photoControls.hidden = photos.length < 2;
+}
+
+function renderPhotoStack(photos) {
+  photoStackInner.innerHTML = "";
+  photos.forEach((src, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stacked-photo";
+    button.classList.toggle("is-active", index === activePhotoIndex);
+    button.style.setProperty("--slot", index);
+    button.setAttribute("aria-pressed", String(index === activePhotoIndex));
+    button.setAttribute(
+      "aria-label",
+      `展开${activeLocation.name}的照片 ${index + 1}`,
+    );
+    button.innerHTML = `
+      <img src="${src}" alt="${escapeHtml(activeLocation.name)}的照片 ${index + 1}" />
+      <span class="stacked-photo__index">${index + 1}</span>
+    `;
+    button.addEventListener("click", () => {
+      activePhotoIndex = index;
+      updateMemoryPhoto();
+    });
+    photoStackInner.appendChild(button);
+  });
 }
 
 memoryPhoto.addEventListener("error", () => {
@@ -974,11 +1012,15 @@ async function playPaperSound() {
 }
 
 function setLetterOpen(shouldOpen) {
+  if (shouldOpen) {
+    const fullHeight = Math.max(700, Math.ceil(parchment.scrollHeight + 24));
+    letterStage.style.setProperty("--letter-open-height", `${fullHeight}px`);
+  }
   letterStage.classList.toggle("is-open", shouldOpen);
   unrollLetter.classList.toggle("is-open", shouldOpen);
   unrollLetter.setAttribute("aria-expanded", String(shouldOpen));
   parchment.setAttribute("aria-hidden", String(!shouldOpen));
-  unrollLabel.textContent = shouldOpen ? "收回这封信" : "展开这封旧时光";
+  unrollLabel.textContent = shouldOpen ? "收回这封信" : "展开";
   if (shouldOpen) {
     playPaperSound();
     window.setTimeout(() => {

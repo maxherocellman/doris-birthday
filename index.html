@@ -9,9 +9,9 @@
       content="一座只属于你的生日宇宙，藏着地图、来信和愿望。"
     />
     <title>属于你的生日宇宙</title>
-    <link rel="stylesheet" href="styles.css?v=20261204-22" />
-    <script src="data.js?v=20261204-20" defer></script>
-    <script src="script.js?v=20261204-4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261215-1" />
+    <script src="data.js?v=20261215-2" defer></script>
+    <script src="script.js?v=20261215-1" defer></script>
   </head>
   <body class="at-clock" data-theme="cream">
     <section class="clock-screen" id="clock-screen" aria-labelledby="clock-heading">
@@ -330,10 +330,12 @@
               <div class="map-detail__content" id="map-detail-content" hidden>
                 <div class="memory-photo">
                   <img id="memory-photo" alt="" hidden />
+                  <div class="photo-stack" id="photo-stack" hidden>
+                    <div class="photo-stack__inner" id="photo-stack-inner"></div>
+                  </div>
                   <div class="memory-photo__placeholder" id="memory-photo-placeholder">
                     <span>✦</span>
-                    <strong>照片稍后抵达</strong>
-                    <small>这里会放上我们那天的合照</small>
+                    <strong>照片暂时找不到了😭</strong>
                   </div>
                   <div class="memory-photo__tape" aria-hidden="true"></div>
                   <div class="photo-controls" id="photo-controls" hidden>
@@ -371,7 +373,7 @@
           </header>
           <div class="letter-heading">
             <p class="tiny-label">A LETTER SEALED IN TIME</p>
-            <h2 id="letter-title">有些话，写在光里。</h2>
+            <h2 id="letter-title">如果祝福有形迹</h2>
             <p>轻轻拉开卷轴，听纸张慢慢展开的声音。</p>
           </div>
 
@@ -408,7 +410,7 @@
 
           <button class="unroll-button" id="unroll-letter" type="button" aria-expanded="false">
             <span class="unroll-button__icon" aria-hidden="true">⌄</span>
-            <span id="unroll-label">展开这封旧时光</span>
+            <span id="unroll-label">展开</span>
           </button>
         </section>
 
